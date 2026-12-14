@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trian Tisna Athalla — Front-End / Full-Stack Engineer</title>
+    <title>
+      Trian Tisna Athalla — Full-Stack Developer (Web &amp; Business Systems)
+    </title>
+    <meta
+      name="description"
+      content="Portofolio Trian Tisna Athalla — Full-Stack Developer spesialis website bisnis cepat, sistem booking otomatis, dan aplikasi operasional berbasis Next.js & Laravel."
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -170,7 +176,7 @@
         background: var(--background);
         display: flex;
         padding: var(--gutter);
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       }
       #preloader.wiped {
         transform: translateY(-100%);
@@ -183,7 +189,7 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 1rem;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.15s ease;
       }
       @media (max-width: 640px) {
         .preloader-content {
@@ -199,7 +205,7 @@
         position: fixed;
         inset-inline: 0;
         top: 0;
-        z-index: 50;
+        z-index: 60;
         pointer-events: none;
       }
       nav {
@@ -226,7 +232,7 @@
       }
       .nav-links {
         display: flex;
-        gap: 2.5rem;
+        gap: 2.25rem;
       }
       .nav-links a {
         position: relative;
@@ -261,13 +267,31 @@
         justify-content: center;
         align-items: center;
         gap: 0.375rem;
+        position: relative;
+        z-index: 65;
       }
       .burger span {
         display: block;
         height: 0.125rem;
         width: 1.5rem;
         background: var(--foreground);
-        transition: 0.3s;
+        transition:
+          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.2s ease,
+          background 0.3s ease;
+        transform-origin: center;
+      }
+      .burger.is-open span:nth-child(1) {
+        transform: translateY(0.5rem) rotate(45deg);
+        background: var(--accent);
+      }
+      .burger.is-open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .burger.is-open span:nth-child(3) {
+        transform: translateY(-0.5rem) rotate(-45deg);
+        background: var(--accent);
       }
       @media (max-width: 768px) {
         .nav-links {
@@ -276,6 +300,110 @@
         .burger {
           display: flex;
         }
+      }
+
+      /* Mobile Navigation Overlay */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(8, 8, 10, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 6.5rem var(--gutter) 2.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-1rem);
+        transition:
+          opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.3s ease;
+        pointer-events: none;
+        overflow-y: auto;
+      }
+      .mobile-menu.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .mobile-menu-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+      }
+      .mobile-menu-list li {
+        border-bottom: 1px solid var(--line);
+      }
+      .mobile-menu-link {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 1.15rem 0;
+        transition: color 0.25s ease;
+      }
+      .mobile-menu-link:hover,
+      .mobile-menu-link:active {
+        color: var(--accent);
+      }
+      .mobile-menu-idx {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+      }
+      .mobile-menu-footer {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* Buttons & CTAs */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1.5rem;
+        border-radius: 0.125rem;
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        white-space: nowrap;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--background);
+        border: 1px solid var(--accent);
+      }
+      .btn-primary:hover {
+        background: var(--accent-2);
+        border-color: var(--accent-2);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: rgba(8, 8, 10, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--foreground);
+        border: 1px solid var(--line-strong);
+      }
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
       }
 
       /* Main Container */
@@ -297,17 +425,45 @@
         flex-direction: column;
       }
       .hero-top-row {
-        z-index: 30;
+        position: relative;
+        z-index: 40;
         display: flex;
         flex-direction: row;
         align-items: flex-start;
         justify-content: space-between;
+        gap: 2rem;
         padding: 7rem var(--gutter) 0;
+      }
+      .hero-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1.5rem;
+        max-width: 26rem;
+        position: relative;
+        z-index: 45;
+      }
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.875rem;
+        position: relative;
+        z-index: 45;
       }
       @media (max-width: 640px) {
         .hero-top-row {
           flex-direction: column;
-          gap: 2rem;
+          gap: 1.5rem;
+          padding-top: 6rem;
+        }
+        .hero-right {
+          align-items: flex-start;
+          max-width: 100%;
+        }
+        .hero-cta {
+          justify-content: flex-start;
         }
       }
       .hero-desc {
@@ -318,6 +474,8 @@
       @media (max-width: 640px) {
         .hero-desc {
           text-align: left;
+          color: rgba(243, 241, 234, 0.78);
+          text-shadow: 0 2px 14px rgba(8, 8, 10, 0.85);
         }
       }
 
@@ -335,9 +493,15 @@
           width: 48vw;
         }
       }
+      @media (max-width: 768px) {
+        .hero-portrait {
+          pointer-events: none;
+        }
+      }
       @media (max-width: 640px) {
         .hero-portrait {
           width: 80vw;
+          height: 68vh;
         }
       }
       .gradient-base {
@@ -347,6 +511,7 @@
         z-index: 20;
         height: 26vh;
         background: linear-gradient(to bottom, transparent, #08080a);
+        pointer-events: none;
       }
 
       .hero-name {
@@ -359,6 +524,7 @@
         align-items: center;
         color: var(--accent);
         z-index: 10;
+        pointer-events: none;
 
         /* Ukuran Mobile */
         font-size: 7.5rem;
@@ -495,6 +661,99 @@
         }
       }
 
+      /* Capabilities / Solusi Section */
+      .capabilities-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        margin-top: 4rem;
+      }
+      @media (max-width: 1024px) {
+        .capabilities-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .capability-card {
+        padding: 2.5rem 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        transition: border-color 0.3s ease;
+      }
+      @media (min-width: 1025px) {
+        .capability-card {
+          padding: 3rem 2.25rem 3rem 0;
+        }
+        .capability-card:not(:first-child) {
+          border-left: 1px solid var(--line);
+          padding-left: 2.25rem;
+        }
+      }
+      .capability-num {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        line-height: 1;
+        color: var(--accent);
+        letter-spacing: -0.01em;
+      }
+      .capability-title {
+        transition: color 0.3s ease;
+      }
+      .capability-card:hover .capability-title {
+        color: var(--accent);
+      }
+
+      /* Project Links & Labels */
+      .project-live-link {
+        color: var(--foreground);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        transition: color 0.25s ease;
+      }
+      .project-live-link:hover {
+        color: var(--accent);
+      }
+      .demo-note {
+        color: var(--muted);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        padding: 0.35rem 0.65rem;
+        border-radius: 0.125rem;
+      }
+
+      /* Footer Contact Row */
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem 2.5rem;
+        margin-top: 3rem;
+      }
+      .contact-email {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        font-weight: 600;
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+      }
+      .contact-email:hover {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+      .footer-social-link {
+        color: var(--muted);
+        transition: color 0.25s ease;
+      }
+      .footer-social-link:hover {
+        color: var(--foreground);
+      }
+
       .impact-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -564,7 +823,6 @@
       }
 
       /* Text Reveal Animations */
-      /* Text Reveal Animations */
       .reveal-wrap {
         overflow: hidden;
         display: block;
@@ -574,8 +832,8 @@
         transform: translateY(110%);
         opacity: 0;
         transition:
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .in-view .reveal-inner {
         transform: translateY(0);
@@ -591,10 +849,10 @@
       /* Fade + Slide Up */
       .fade-up {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(24px);
         transition:
-          opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .in-view.fade-up,
       .in-view .fade-up {
@@ -739,7 +997,7 @@
     </div>
 
     <header id="nav">
-      <nav>
+      <nav aria-label="Navigasi Utama">
         <a href="#top" class="logo">
           <div class="monogram">TTA</div>
           <div class="eyebrow-text eyebrow-style" style="color: var(--muted)">
@@ -747,31 +1005,116 @@
           </div>
         </a>
         <ul class="nav-links">
-          <li><a href="#story">Story</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#impact">Impact</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#story">Tentang</a></li>
+          <li><a href="#projects">Proyek</a></li>
+          <li><a href="#capabilities">Solusi</a></li>
+          <li><a href="#impact">Dampak</a></li>
+          <li><a href="#experience">Pengalaman</a></li>
+          <li><a href="#contact">Kontak</a></li>
         </ul>
-        <button class="burger"><span></span><span></span><span></span></button>
+        <button
+          type="button"
+          class="burger"
+          id="burger-btn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </nav>
     </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+      <ul class="mobile-menu-list">
+        <li>
+          <a href="#story" class="mobile-menu-link">
+            <span class="font-display h2-text">Tentang</span>
+            <span class="mobile-menu-idx">01</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="mobile-menu-link">
+            <span class="font-display h2-text">Proyek</span>
+            <span class="mobile-menu-idx">02</span>
+          </a>
+        </li>
+        <li>
+          <a href="#capabilities" class="mobile-menu-link">
+            <span class="font-display h2-text">Solusi</span>
+            <span class="mobile-menu-idx">03</span>
+          </a>
+        </li>
+        <li>
+          <a href="#impact" class="mobile-menu-link">
+            <span class="font-display h2-text">Dampak</span>
+            <span class="mobile-menu-idx">04</span>
+          </a>
+        </li>
+        <li>
+          <a href="#experience" class="mobile-menu-link">
+            <span class="font-display h2-text">Pengalaman</span>
+            <span class="mobile-menu-idx">05</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-menu-link">
+            <span class="font-display h2-text">Kontak</span>
+            <span class="mobile-menu-idx">06</span>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a
+          href="https://wa.me/6287804835801?text=Halo%20Trian,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="width: 100%"
+        >
+          Diskusi / Hubungi via WA <span>↗</span>
+        </a>
+        <a
+          href="mailto:triantisna17@gmail.com"
+          class="eyebrow-text"
+          style="
+            color: var(--muted);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            text-align: center;
+          "
+        >
+          triantisna17@gmail.com
+        </a>
+      </div>
+    </div>
 
     <main>
       <section id="top">
         <div class="hero-top-row">
           <h2 class="font-display h3-text split-lines" id="hero-roles">
-            Front-End<br />Full-Stack<br />Developer<br />Fresh Graduate
+            Full-Stack Developer —<br />Web &amp; Business Systems
           </h2>
-          <p
-            class="body-text hero-desc fade-up"
-            id="hero-desc"
-            style="transition-delay: 2.9s"
-          >
-            Computer Science graduate with hands-on experience building and
-            deploying full-stack web applications independently. Strong
-            foundation in React, Next.js, TypeScript, and responsive UI.
-          </p>
+          <div class="hero-right">
+            <p class="body-text hero-desc fade-up" id="hero-desc">
+              Membantu bisnis bertumbuh melalui website yang cepat, sistem
+              booking otomatis, dan aplikasi operasional berbasis Next.js &amp;
+              Laravel. Terbuka untuk proyek freelance maupun posisi Full-Time /
+              Remote.
+            </p>
+            <div class="hero-cta fade-up" id="hero-cta">
+              <a
+                href="https://wa.me/6287804835801?text=Halo%20Trian,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Diskusi / Hubungi via WA <span>↗</span>
+              </a>
+              <a href="#projects" class="btn btn-outline">Lihat Proyek</a>
+            </div>
+          </div>
         </div>
 
         <div class="hero-portrait liquid-image liquid-bare">
@@ -779,7 +1122,7 @@
           <img
             src="./assets/profileHD.png"
             style="filter: url(#liquid-filter)"
-            alt="Trian Tisna Athalla"
+            alt="Potret Trian Tisna Athalla — Full-Stack Developer"
           />
         </div>
         <div class="gradient-base"></div>
@@ -804,24 +1147,22 @@
           >
         </h1>
 
-        <div
-          class="scroll-cue fade-up eyebrow-text"
-          id="hero-scroll"
-          style="transition-delay: 3.4s"
-        >
-          Scroll to enter
+        <div class="scroll-cue fade-up eyebrow-text" id="hero-scroll">
+          Gulir untuk eksplorasi
         </div>
       </section>
 
-      <section class="marquee-sec" aria-label="Technical Skills">
+      <section class="marquee-sec" aria-label="Keahlian Teknis">
         <div class="marquee-track font-display h2-text">
           <div class="marquee-item">
-            React & Next.js<span></span>TypeScript<span></span>Tailwind CSS<span
-            ></span>PostgreSQL<span></span>REST APIs<span></span>
+            React &amp; Next.js<span></span>Laravel<span></span>TypeScript<span
+            ></span>Tailwind CSS<span></span>PostgreSQL<span></span>REST
+            API<span></span>
           </div>
           <div class="marquee-item">
-            React & Next.js<span></span>TypeScript<span></span>Tailwind CSS<span
-            ></span>PostgreSQL<span></span>REST APIs<span></span>
+            React &amp; Next.js<span></span>Laravel<span></span>TypeScript<span
+            ></span>Tailwind CSS<span></span>PostgreSQL<span></span>REST
+            API<span></span>
           </div>
         </div>
       </section>
@@ -829,22 +1170,23 @@
       <section id="story">
         <div class="grid-12">
           <div style="grid-column: span 6">
-            <div class="eyebrow-style eyebrow-text">The Story</div>
+            <div class="eyebrow-style eyebrow-text">Tentang Saya</div>
             <h2
               class="font-display h2-text split-lines scroll-trigger"
               style="margin-top: 1.5rem; max-width: 16ch"
             >
-              Building modern web experiences.
+              Membangun sistem web untuk bisnis modern.
             </h2>
             <p
               class="lead-text fade-up scroll-trigger"
               style="margin-top: 2rem; max-width: 46ch; color: var(--muted)"
             >
-              With a strong foundation in modern web technologies, I focus on
-              building responsive, robust, and user-centric applications. From
-              designing dynamic front-end interfaces to architecting relational
-              databases on the back-end, I am driven to engineer complete
-              digital solutions.
+              Berbekal fondasi kuat pada pengembangan web modern, saya merancang
+              aplikasi yang cepat, stabil, dan langsung menjawab kebutuhan
+              operasional bisnis. Mulai dari antarmuka front-end yang presisi
+              hingga arsitektur database relasional di sisi back-end, saya
+              menghadirkan solusi digital yang siap pakai dan mudah
+              dikembangkan.
             </p>
           </div>
           <div style="grid-column: span 6">
@@ -861,16 +1203,16 @@
                       color: var(--muted);
                     "
                   >
-                    Proficient in React, Next.js, and Tailwind CSS. I build
-                    responsive, interactive, and modern UI components that
-                    prioritize user experience.
+                    Menguasai React, Next.js, TypeScript, dan Tailwind CSS untuk
+                    membangun antarmuka cepat, responsif, dan nyaman digunakan
+                    di desktop maupun perangkat mobile.
                   </p>
                 </div>
               </li>
               <li class="fade-up" style="transition-delay: 90ms">
                 <div class="story-num h3-text">02</div>
                 <div>
-                  <h3 class="h3-text font-sans">Full-Stack Architecture</h3>
+                  <h3 class="h3-text font-sans">Arsitektur Full-Stack</h3>
                   <p
                     class="body-text"
                     style="
@@ -879,16 +1221,16 @@
                       color: var(--muted);
                     "
                   >
-                    Experienced in designing REST APIs, user authentication, and
-                    structuring relational database workflows using PostgreSQL
-                    and Supabase.
+                    Berpengalaman merancang REST API, autentikasi pengguna, hak
+                    akses multi-role (RBAC), serta alur database relasional
+                    menggunakan Laravel, PostgreSQL, dan MySQL.
                   </p>
                 </div>
               </li>
               <li class="fade-up" style="transition-delay: 180ms">
                 <div class="story-num h3-text">03</div>
                 <div>
-                  <h3 class="h3-text font-sans">Independent Delivery</h3>
+                  <h3 class="h3-text font-sans">Eksekusi End-to-End</h3>
                   <p
                     class="body-text"
                     style="
@@ -897,16 +1239,16 @@
                       color: var(--muted);
                     "
                   >
-                    A proven track record of developing complete systems
-                    independently, including building a robust project
-                    management system for an enterprise.
+                    Terbukti mampu merancang, mengembangkan, dan men-deploy
+                    sistem secara mandiri hingga tahap produksi, termasuk sistem
+                    manajemen proyek internal perusahaan.
                   </p>
                 </div>
               </li>
               <li class="fade-up" style="transition-delay: 270ms">
                 <div class="story-num h3-text">04</div>
                 <div>
-                  <h3 class="h3-text font-sans">Leadership & Strategy</h3>
+                  <h3 class="h3-text font-sans">Kepemimpinan &amp; Strategi</h3>
                   <p
                     class="body-text"
                     style="
@@ -915,9 +1257,9 @@
                       color: var(--muted);
                     "
                   >
-                    Led university teams and competitive esports squads. I
-                    thrive in environments that require strong communication,
-                    coordination, and rapid decision-making.
+                    Terbiasa memimpin tim lintas fungsi dengan komunikasi yang
+                    lugas, koordinasi disiplin, dan pengambilan keputusan cepat
+                    agar target proyek tercapai tepat waktu.
                   </p>
                 </div>
               </li>
@@ -937,12 +1279,12 @@
           "
         >
           <div>
-            <div class="eyebrow-style eyebrow-text">Selected Projects</div>
+            <div class="eyebrow-style eyebrow-text">Proyek Pilihan</div>
             <h2
               class="font-display h2-text split-lines scroll-trigger"
               style="margin-top: 1.5rem; max-width: 14ch"
             >
-              Work that defines my skills.
+              Karya nyata berbasis solusi bisnis.
             </h2>
           </div>
           <div
@@ -953,7 +1295,7 @@
               color: var(--muted);
             "
           >
-            04 / Applications
+            04 / Aplikasi
           </div>
         </div>
 
@@ -983,6 +1325,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S1.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Tampilan Dashboard Proyek (Slide 1)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -998,6 +1341,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S2.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Tampilan Manajemen Proyek & RBAC (Slide 2)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1013,6 +1357,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S3.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Pelaporan Material & Progres Lapangan (Slide 3)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1028,6 +1373,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S4.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Alur Digital Approval Multi-Role (Slide 4)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1043,6 +1389,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S5.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Detail Operasional & Dokumentasi (Slide 5)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1058,6 +1405,7 @@
                 >
                   <img
                     src="assets/PMS/PMS-S6.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Monitoring Tugas & Status Approval (Slide 6)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1073,14 +1421,27 @@
                 >
                   <img
                     src="assets/PMS/PMS-S7.png"
+                    alt="Project Management System PT Panghegar Raya Teknik — Rekap Operasional & Akses Role (Slide 7)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
               </div>
 
               <!-- Tombol Navigasi -->
-              <button class="slider-btn prev-btn">❮</button>
-              <button class="slider-btn next-btn">❯</button>
+              <button
+                type="button"
+                class="slider-btn prev-btn"
+                aria-label="Slide sebelumnya"
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                class="slider-btn next-btn"
+                aria-label="Slide berikutnya"
+              >
+                ❯
+              </button>
 
               <!-- Tempat Titik Indikator -->
               <div class="slider-dots"></div>
@@ -1092,6 +1453,7 @@
                 padding-top: 1.25rem;
                 display: flex;
                 justify-content: space-between;
+                gap: 1.5rem;
               "
             >
               <div>
@@ -1102,16 +1464,17 @@
                   class="body-text"
                   style="
                     margin-top: 0.5rem;
-                    max-width: 42ch;
+                    max-width: 44ch;
                     color: var(--muted);
                   "
                 >
-                  Built project dashboards and business workflows for
-                  operational management with role-based access control. and
-                  digital approval workflows.
+                  Sistem manajemen operasional internal kontraktor instalasi AC
+                  (PT Panghegar Raya Teknik) dengan pelaporan material dan
+                  digital approval lintas 5 role (Admin, CEO, PM, Engineer,
+                  Teknisi).
                 </p>
               </div>
-              <div style="text-align: right">
+              <div style="text-align: right; flex-shrink: 0">
                 <div
                   class="eyebrow-text"
                   style="color: var(--muted); letter-spacing: 0.18em"
@@ -1132,37 +1495,21 @@
             </div>
             <div
               style="
-                margin-top: 0.75rem;
+                margin-top: 0.85rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
               "
             >
               <div class="eyebrow-text" style="color: var(--muted)">
-                Fullstack Web App
+                Aplikasi Web Full-Stack
               </div>
-              
-              <!-- Link Live Preview -->
-              <a
-                href="https://panghegar.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="eyebrow-text"
-                style="
-                  color: var(--foreground);
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 0.25rem;
-                  transition: color 0.3s ease;
-                "
-                onmouseover="this.style.color='var(--accent)'"
-                onmouseout="this.style.color='var(--foreground)'"
+              <span class="eyebrow-text demo-note"
+                >Demo Tersedia by Request</span
               >
-                Live Preview <span style="color: var(--accent);">↗</span>
-              </a>
             </div>
-          </li>
           </li>
           <li class="venture-card fade-up" style="transition-delay: 120ms">
             <!-- Wrapper Slider -->
@@ -1189,6 +1536,7 @@
                 >
                   <img
                     src="assets/BL/BL-S1.png"
+                    alt="Online Field Booking — Halaman Utama Platform Reservasi Lapangan (Slide 1)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1204,6 +1552,7 @@
                 >
                   <img
                     src="assets/BL/BL-S2.png"
+                    alt="Online Field Booking — Pemilihan Jadwal & Slot Lapangan Real-Time (Slide 2)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1219,6 +1568,7 @@
                 >
                   <img
                     src="assets/BL/BL-S3.png"
+                    alt="Online Field Booking — Alur Auto-Hold Slot 10 Menit (Slide 3)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1234,6 +1584,7 @@
                 >
                   <img
                     src="assets/BL/BL-S4.png"
+                    alt="Online Field Booking — Halaman Checkout & Integrasi Payment Gateway (Slide 4)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1249,6 +1600,7 @@
                 >
                   <img
                     src="assets/BL/BL-S5.png"
+                    alt="Online Field Booking — Konfirmasi Pembayaran & Invoice Otomatis (Slide 5)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1264,6 +1616,7 @@
                 >
                   <img
                     src="assets/BL/BL-S6.png"
+                    alt="Online Field Booking — Riwayat Pemesanan Pengguna (Slide 6)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1279,6 +1632,7 @@
                 >
                   <img
                     src="assets/BL/BL-S7.png"
+                    alt="Online Field Booking — Dashboard Admin Pengelola Lapangan (Slide 7)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1294,6 +1648,7 @@
                 >
                   <img
                     src="assets/BL/BL-S8.png"
+                    alt="Online Field Booking — Manajemen Jadwal & Ketersediaan Lapangan (Slide 8)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1309,14 +1664,27 @@
                 >
                   <img
                     src="assets/BL/BL-S9.png"
+                    alt="Online Field Booking — Rekap Transaksi & Laporan Pendapatan (Slide 9)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
               </div>
 
               <!-- Tombol Navigasi -->
-              <button class="slider-btn prev-btn">❮</button>
-              <button class="slider-btn next-btn">❯</button>
+              <button
+                type="button"
+                class="slider-btn prev-btn"
+                aria-label="Slide sebelumnya"
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                class="slider-btn next-btn"
+                aria-label="Slide berikutnya"
+              >
+                ❯
+              </button>
 
               <!-- Tempat Titik Indikator -->
               <div class="slider-dots"></div>
@@ -1328,6 +1696,7 @@
                 padding-top: 1.25rem;
                 display: flex;
                 justify-content: space-between;
+                gap: 1.5rem;
               "
             >
               <div>
@@ -1336,15 +1705,16 @@
                   class="body-text"
                   style="
                     margin-top: 0.5rem;
-                    max-width: 42ch;
+                    max-width: 44ch;
                     color: var(--muted);
                   "
                 >
-                  Implemented a 10-minute reservation flow and integrated online
-                  payment gateways with automated invoice delivery.
+                  Platform reservasi lapangan olahraga online untuk mencegah
+                  jadwal bentrok, dilengkapi auto-hold slot 10 menit, integrasi
+                  payment gateway, invoice otomatis, dan rekap transaksi.
                 </p>
               </div>
-              <div style="text-align: right">
+              <div style="text-align: right; flex-shrink: 0">
                 <div
                   class="eyebrow-text"
                   style="color: var(--muted); letter-spacing: 0.18em"
@@ -1365,35 +1735,20 @@
             </div>
             <div
               style="
-                margin-top: 0.75rem;
+                margin-top: 0.85rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
               "
             >
               <div class="eyebrow-text" style="color: var(--muted)">
-                Web Platform
+                Platform Reservasi Web
               </div>
-              
-              <!-- Link Live Preview -->
-              <a
-                href="https://oneinfini-wyuq-ecru.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="eyebrow-text"
-                style="
-                  color: var(--foreground);
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 0.25rem;
-                  transition: color 0.3s ease;
-                "
-                onmouseover="this.style.color='var(--accent)'"
-                onmouseout="this.style.color='var(--foreground)'"
+              <span class="eyebrow-text demo-note"
+                >Demo Tersedia by Request</span
               >
-                Live Preview <span style="color: var(--accent);">↗</span>
-              </a>
             </div>
           </li>
           <li class="venture-card fade-up" style="transition-delay: 0ms">
@@ -1421,6 +1776,7 @@
                 >
                   <img
                     src="assets/AI/AI-S1.jpeg"
+                    alt="AI Gadget Comparison — Antarmuka Pemilihan Smartphone untuk Perbandingan (Slide 1)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1436,6 +1792,7 @@
                 >
                   <img
                     src="assets/AI/AI-S2.jpeg"
+                    alt="AI Gadget Comparison — Ringkasan Rasio Harga-Performa Berbasis OpenAI API (Slide 2)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1451,14 +1808,27 @@
                 >
                   <img
                     src="assets/AI/AI-S3.jpeg"
+                    alt="AI Gadget Comparison — Rekomendasi Smartphone Sesuai Kebutuhan Pengguna (Slide 3)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
               </div>
 
               <!-- Tombol Navigasi -->
-              <button class="slider-btn prev-btn">❮</button>
-              <button class="slider-btn next-btn">❯</button>
+              <button
+                type="button"
+                class="slider-btn prev-btn"
+                aria-label="Slide sebelumnya"
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                class="slider-btn next-btn"
+                aria-label="Slide berikutnya"
+              >
+                ❯
+              </button>
 
               <!-- Tempat Titik Indikator -->
               <div class="slider-dots"></div>
@@ -1470,6 +1840,7 @@
                 padding-top: 1.25rem;
                 display: flex;
                 justify-content: space-between;
+                gap: 1.5rem;
               "
             >
               <div>
@@ -1478,15 +1849,16 @@
                   class="body-text"
                   style="
                     margin-top: 0.5rem;
-                    max-width: 42ch;
+                    max-width: 44ch;
                     color: var(--muted);
                   "
                 >
-                  Integrated OpenAI API to generate structured comparison
-                  insights covering smartphone price, quality, and use cases.
+                  Aplikasi perbandingan spesifikasi smartphone berbasis OpenAI
+                  API yang merangkum rasio harga-performa dan rekomendasi sesuai
+                  kebutuhan pengguna.
                 </p>
               </div>
-              <div style="text-align: right">
+              <div style="text-align: right; flex-shrink: 0">
                 <div
                   class="eyebrow-text"
                   style="color: var(--muted); letter-spacing: 0.18em"
@@ -1501,15 +1873,15 @@
                     font-weight: 500;
                   "
                 >
-                  OpenAI
+                  OpenAI API
                 </div>
               </div>
             </div>
             <div
               class="eyebrow-text"
-              style="margin-top: 0.75rem; color: var(--muted)"
+              style="margin-top: 0.85rem; color: var(--muted)"
             >
-              Bootcamp Project
+              Aplikasi Web AI
             </div>
           </li>
           <li class="venture-card fade-up" style="transition-delay: 120ms">
@@ -1536,6 +1908,7 @@
                 >
                   <img
                     src="assets/TL/TL-S1.png"
+                    alt="TRUELOVE Platform — Landing Page Produk Hadiah Website Personal (Slide 1)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1551,6 +1924,7 @@
                 >
                   <img
                     src="assets/TL/TL-S2.png"
+                    alt="TRUELOVE Platform — Katalog 48+ Template Interaktif (Slide 2)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1566,6 +1940,7 @@
                 >
                   <img
                     src="assets/TL/TL-S3.png"
+                    alt="TRUELOVE Platform — Editor Konten Berbasis Schema & Live Preview (Slide 3)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1581,6 +1956,7 @@
                 >
                   <img
                     src="assets/TL/TL-S4.png"
+                    alt="TRUELOVE Platform — Halaman Hadiah Personal dengan Slug Dinamis (Slide 4)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1596,6 +1972,7 @@
                 >
                   <img
                     src="assets/TL/TL-S5.png"
+                    alt="TRUELOVE Platform — Panel Admin Terpusat Pengelolaan Template & Pesanan (Slide 5)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
@@ -1611,14 +1988,27 @@
                 >
                   <img
                     src="assets/TL/TL-S6.png"
+                    alt="TRUELOVE Platform — Pengaturan Konten Dinamis & Manajemen Slug (Slide 6)"
                     style="width: 100%; height: 100%; object-fit: contain"
                   />
                 </figure>
               </div>
 
               <!-- Tombol Navigasi -->
-              <button class="slider-btn prev-btn">❮</button>
-              <button class="slider-btn next-btn">❯</button>
+              <button
+                type="button"
+                class="slider-btn prev-btn"
+                aria-label="Slide sebelumnya"
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                class="slider-btn next-btn"
+                aria-label="Slide berikutnya"
+              >
+                ❯
+              </button>
 
               <!-- Tempat Titik Indikator -->
               <div class="slider-dots"></div>
@@ -1630,6 +2020,7 @@
                 padding-top: 1.25rem;
                 display: flex;
                 justify-content: space-between;
+                gap: 1.5rem;
               "
             >
               <div>
@@ -1638,15 +2029,16 @@
                   class="body-text"
                   style="
                     margin-top: 0.5rem;
-                    max-width: 42ch;
+                    max-width: 44ch;
                     color: var(--muted);
                   "
                 >
-                  Developing a platform for personalized relationship websites
-                  with schema-driven dynamic content and live preview.
+                  Produk digital B2C untuk hadiah website personal berbasis
+                  schema &amp; slug dinamis dengan 48+ template interaktif serta
+                  panel admin terpusat.
                 </p>
               </div>
-              <div style="text-align: right">
+              <div style="text-align: right; flex-shrink: 0">
                 <div
                   class="eyebrow-text"
                   style="color: var(--muted); letter-spacing: 0.18em"
@@ -1667,47 +2059,104 @@
             </div>
             <div
               style="
-                margin-top: 0.75rem;
+                margin-top: 0.85rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
               "
             >
               <div class="eyebrow-text" style="color: var(--muted)">
                 Dynamic CMS
               </div>
-              
+
               <!-- Link Live Preview -->
               <a
                 href="https://truelove-kappa.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="eyebrow-text"
-                style="
-                  color: var(--foreground);
-                  font-weight: 600;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 0.25rem;
-                  transition: color 0.3s ease;
-                "
-                onmouseover="this.style.color='var(--accent)'"
-                onmouseout="this.style.color='var(--foreground)'"
+                class="eyebrow-text project-live-link"
               >
-                Live Preview <span style="color: var(--accent);">↗</span>
+                Live Preview <span style="color: var(--accent)">↗</span>
               </a>
             </div>
           </li>
         </ul>
       </section>
 
+      <section id="capabilities">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 2rem;
+          "
+        >
+          <div>
+            <div class="eyebrow-style eyebrow-text">Layanan &amp; Keahlian</div>
+            <h2
+              class="font-display h2-text split-lines scroll-trigger"
+              style="margin-top: 1.5rem; max-width: 16ch"
+            >
+              Kapabilitas &amp; Solusi
+            </h2>
+          </div>
+          <div
+            class="eyebrow-text"
+            style="
+              letter-spacing: 0.22em;
+              text-transform: uppercase;
+              color: var(--muted);
+            "
+          >
+            03 / Fokus Solusi
+          </div>
+        </div>
+
+        <ul class="capabilities-grid scroll-trigger">
+          <li class="capability-card fade-up" style="transition-delay: 0ms">
+            <div class="capability-num">01</div>
+            <h3 class="h3-text font-sans capability-title">
+              Website Bisnis &amp; Landing Page
+            </h3>
+            <p class="body-text" style="color: var(--muted); max-width: 38ch">
+              Desain modern, responsif, dan cepat untuk meningkatkan
+              kredibilitas perusahaan maupun UMKM.
+            </p>
+          </li>
+          <li class="capability-card fade-up" style="transition-delay: 100ms">
+            <div class="capability-num">02</div>
+            <h3 class="h3-text font-sans capability-title">
+              Sistem Booking &amp; Reservasi
+            </h3>
+            <p class="body-text" style="color: var(--muted); max-width: 38ch">
+              Otomatisasi jadwal, penguncian slot waktu nyata, dan integrasi
+              pembayaran online.
+            </p>
+          </li>
+          <li class="capability-card fade-up" style="transition-delay: 200ms">
+            <div class="capability-num">03</div>
+            <h3 class="h3-text font-sans capability-title">
+              Aplikasi Web Custom &amp; Dashboard
+            </h3>
+            <p class="body-text" style="color: var(--muted); max-width: 38ch">
+              Sistem operasional internal, manajemen hak akses multi-role
+              (RBAC), dan integrasi API.
+            </p>
+          </li>
+        </ul>
+      </section>
+
       <section id="impact">
-        <div class="eyebrow-style eyebrow-text">By The Numbers</div>
+        <div class="eyebrow-style eyebrow-text">Dalam Angka</div>
         <h2
           class="font-display h2-text split-lines scroll-trigger"
           style="margin-top: 1.5rem"
         >
-          The metrics of my work.
+          Metrik rekayasa perangkat lunak.
         </h2>
 
         <dl class="impact-grid scroll-trigger">
@@ -1721,10 +2170,10 @@
                 letter-spacing: 0.14em;
               "
             >
-              User Roles managed via RBAC
+              Role Pengguna Terkelola (RBAC &amp; Approval)
             </dt>
           </div>
-          <div class="impact-cell fade-up" style="transition-delay: 110ms">
+          <div class="impact-cell fade-up" style="transition-delay: 100ms">
             <dd class="font-display display-text impact-val">10m</dd>
             <dt
               class="body-text"
@@ -1734,11 +2183,11 @@
                 letter-spacing: 0.14em;
               "
             >
-              Booking Reservation Flow Timer
+              Sistem Kunci Reservasi Otomatis
             </dt>
           </div>
-          <div class="impact-cell fade-up" style="transition-delay: 220ms">
-            <dd class="font-display display-text impact-val">1st</dd>
+          <div class="impact-cell fade-up" style="transition-delay: 200ms">
+            <dd class="font-display display-text impact-val">48+</dd>
             <dt
               class="body-text"
               style="
@@ -1747,11 +2196,11 @@
                 letter-spacing: 0.14em;
               "
             >
-              Place in Esports Competitions (2 Yrs)
+              Template Interaktif Berbasis Schema
             </dt>
           </div>
-          <div class="impact-cell fade-up" style="transition-delay: 330ms">
-            <dd class="font-display display-text impact-val">2026</dd>
+          <div class="impact-cell fade-up" style="transition-delay: 300ms">
+            <dd class="font-display display-text impact-val">4</dd>
             <dt
               class="body-text"
               style="
@@ -1760,7 +2209,7 @@
                 letter-spacing: 0.14em;
               "
             >
-              Fresh Graduate
+              Sistem Web Full-Stack Terdeploy
             </dt>
           </div>
         </dl>
@@ -1769,12 +2218,14 @@
       <section id="experience">
         <div class="grid-12">
           <div style="grid-column: span 5">
-            <div class="eyebrow-style eyebrow-text">Experience & Education</div>
+            <div class="eyebrow-style eyebrow-text">
+              Pengalaman &amp; Pendidikan
+            </div>
             <h2
               class="font-display h2-text split-lines scroll-trigger"
               style="margin-top: 1.5rem"
             >
-              My Journey.
+              Perjalanan saya.
             </h2>
           </div>
           <div style="grid-column: span 7">
@@ -1801,16 +2252,17 @@
                       color: var(--muted);
                     "
                   >
-                    Developed the Project Management System that became the
-                    basis of my undergraduate thesis. Worked across frontend,
-                    backend, database, and authentication.
+                    Merancang dan membangun Project Management System internal
+                    perusahaan yang sekaligus menjadi studi kasus skripsi.
+                    Menangani pengembangan front-end, back-end, database,
+                    autentikasi, hingga digital approval multi-role.
                   </p>
                 </div>
               </li>
               <li class="fade-up" style="transition-delay: 90ms">
                 <div>
                   <h3 class="h3-text font-sans">
-                    Bachelor of Computer Science
+                    Sarjana Ilmu Komputer (S.Kom.)
                   </h3>
                   <div
                     class="eyebrow-text"
@@ -1821,7 +2273,7 @@
                       letter-spacing: 0.18em;
                     "
                   >
-                    Indonesia University of Education — 2026
+                    Universitas Pendidikan Indonesia — 2026
                   </div>
                   <p
                     class="body-text"
@@ -1831,9 +2283,9 @@
                       color: var(--muted);
                     "
                   >
-                    Undergraduate thesis on the implementation of a modern web
-                    stack with RBAC and digital approval for a project
-                    management system.
+                    Menyelesaikan tugas akhir mengenai implementasi modern web
+                    stack dengan arsitektur RBAC dan alur digital approval pada
+                    sistem manajemen proyek perusahaan.
                   </p>
                 </div>
               </li>
@@ -1849,7 +2301,7 @@
                       letter-spacing: 0.18em;
                     "
                   >
-                    Competitive Esports — 2021-2022
+                    Esports Kompetitif — 2021–2022
                   </div>
                   <p
                     class="body-text"
@@ -1859,9 +2311,9 @@
                       color: var(--muted);
                     "
                   >
-                    Led team strategy, communication, coordination, and in-game
-                    decision-making in competitive matches. Achieved 1st place
-                    in university-level competitions.
+                    Memimpin strategi tim, komunikasi, koordinasi taktis, dan
+                    pengambilan keputusan cepat dalam pertandingan kompetitif
+                    hingga meraih Juara 1 di kompetisi tingkat universitas.
                   </p>
                 </div>
               </li>
@@ -1878,37 +2330,39 @@
           margin-bottom: 2rem;
         "
       >
-        <div class="eyebrow-style eyebrow-text">Let's Connect</div>
+        <div class="eyebrow-style eyebrow-text">Mari Berkolaborasi</div>
         <h2
           class="font-display h1-text split-lines scroll-trigger"
           style="margin-top: 1.5rem; max-width: 18ch"
         >
-          Looking for an Entry-Level Front-End Engineer?
+          Siap membangun sistem web bersama?
         </h2>
         <p
           class="lead-text fade-up scroll-trigger"
-          style="margin-top: 2rem; max-width: 44ch; color: var(--muted)"
+          style="margin-top: 2rem; max-width: 48ch; color: var(--muted)"
         >
-          I am eager to contribute to modern web products at PERSIB Tech and
-          continue growing as an engineer.
+          Saya terbuka untuk peluang karier Full-Time / Remote sebagai Front-End
+          maupun Full-Stack Developer, serta kerja sama proyek freelance
+          pembuatan website bisnis, sistem booking, dan aplikasi operasional
+          custom.
         </p>
 
-        <a
-          href="mailto:triantisna17@gmail.com"
-          class="h3-text font-sans"
-          style="
-            display: inline-flex;
-            align-items: baseline;
-            gap: 1rem;
-            margin-top: 3rem;
-            font-weight: 600;
-            transition:
-              color 0.34s,
-              transform 0.34s ease-out;
-          "
-        >
-          triantisna17@gmail.com <span style="color: var(--accent)">↗</span>
-        </a>
+        <div class="contact-actions">
+          <a
+            href="https://wa.me/6287804835801?text=Halo%20Trian,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Chat WhatsApp <span>↗</span>
+          </a>
+          <a
+            href="mailto:triantisna17@gmail.com"
+            class="h3-text font-sans contact-email"
+          >
+            triantisna17@gmail.com <span style="color: var(--accent)">↗</span>
+          </a>
+        </div>
 
         <div
           class="grid-12"
@@ -1929,7 +2383,7 @@
                 text-transform: uppercase;
               "
             >
-              Front-End / Full-Stack Web Developer.
+              Full-Stack Developer — Web &amp; Business Systems.
             </p>
           </div>
           <div style="grid-column: span 3">
@@ -1938,8 +2392,8 @@
                 <a
                   href="https://www.linkedin.com/in/trian-tisna-athalla-4a990a432"
                   target="_blank"
-                  class="body-text"
-                  style="color: var(--muted); transition: 0.3s"
+                  rel="noopener noreferrer"
+                  class="body-text footer-social-link"
                   >LinkedIn</a
                 >
               </li>
@@ -1947,8 +2401,8 @@
                 <a
                   href="https://github.com/triantisna"
                   target="_blank"
-                  class="body-text"
-                  style="color: var(--muted); transition: 0.3s"
+                  rel="noopener noreferrer"
+                  class="body-text footer-social-link"
                   >GitHub</a
                 >
               </li>
@@ -1956,9 +2410,9 @@
                 <a
                   href="https://github.com/triantisna/portofolio-triantisna"
                   target="_blank"
-                  class="body-text"
-                  style="color: var(--muted); transition: 0.3s"
-                  >Portfolio</a
+                  rel="noopener noreferrer"
+                  class="body-text footer-social-link"
+                  >Repositori Portofolio</a
                 >
               </li>
             </ul>
@@ -1972,7 +2426,7 @@
                 text-transform: uppercase;
               "
             >
-              © 2026 Trian Tisna. All rights reserved.
+              © 2026 Trian Tisna Athalla. Seluruh hak cipta dilindungi.
             </p>
           </div>
         </div>
@@ -1980,8 +2434,6 @@
     </main>
 
     <script type="module">
-      import Lenis from "lenis";
-
       // Adaptive Grid logic
       const FONT_BASE = 16,
         BASE_W = 1920,
@@ -1997,15 +2449,27 @@
       applyAdaptiveGrid();
       window.addEventListener("resize", applyAdaptiveGrid);
 
-      // Lenis Smooth Scroll Setup
-      const lenis = new Lenis({ smoothWheel: true });
-      window.lenis = lenis;
-      function raf(t) {
-        lenis.raf(t);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-      lenis.stop(); // Stop for preloader
+      // Lenis Smooth Scroll Setup (non-blocking agar preloader & menu tidak terhambat jaringan)
+      let lenis = null;
+      let isPreloaderDone = false;
+      let isMobileMenuOpen = false;
+
+      import("lenis")
+        .then(({ default: Lenis }) => {
+          lenis = new Lenis({ smoothWheel: true });
+          window.lenis = lenis;
+          if (!isPreloaderDone || isMobileMenuOpen) {
+            lenis.stop();
+          }
+          function raf(t) {
+            lenis.raf(t);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        })
+        .catch(() => {
+          // Fallback ke native smooth scroll jika CDN tidak terjangkau
+        });
 
       // Text Splitter utility
       function splitText(selector, type) {
@@ -2020,11 +2484,11 @@
             inner.className = "reveal-inner";
             inner.innerHTML = item === " " ? "&nbsp;" : item;
             if (type === "letters") {
-              inner.style.transitionDelay = `${i * 52}ms`;
-              inner.style.transitionDuration = "900ms";
+              inner.style.transitionDelay = `${i * 22}ms`;
+              inner.style.transitionDuration = "420ms";
             } else {
-              inner.style.transitionDelay = `${i * 90}ms`;
-              inner.style.transitionDuration = "850ms";
+              inner.style.transitionDelay = `${i * 55}ms`;
+              inner.style.transitionDuration = "480ms";
             }
             wrapper.appendChild(inner);
             el.appendChild(wrapper);
@@ -2037,37 +2501,108 @@
       splitText(".split-lines", "lines");
       splitText(".split-letters", "letters");
 
-      // Preloader logic
-      let count = 0;
+      // Preloader cepat (selesai dalam ~330ms, Hero terbaca < 0.8 detik)
       const counterEl = document.getElementById("counter");
-      const interval = setInterval(() => {
-        count += Math.floor(Math.random() * 5) + 1;
-        if (count >= 100) {
-          count = 100;
-          clearInterval(interval);
-          setTimeout(() => {
-            document.getElementById("pre-content").style.opacity = "0";
-            setTimeout(() => {
-              document.getElementById("preloader").classList.add("wiped");
-              lenis.start();
-              // Start Hero Animations
-              setTimeout(() => {
-                document.getElementById("hero-name").classList.add("in-view");
-              }, 100);
-              setTimeout(() => {
-                document.getElementById("hero-roles").classList.add("in-view");
-              }, 300);
-              setTimeout(() => {
-                document.getElementById("hero-desc").classList.add("in-view");
-              }, 500);
-              setTimeout(() => {
-                document.getElementById("hero-scroll").classList.add("in-view");
-              }, 1000);
-            }, 200);
-          }, 300);
+      const preContentEl = document.getElementById("pre-content");
+      const preloaderEl = document.getElementById("preloader");
+      const PRELOADER_DURATION = 260;
+      const startTime = performance.now();
+
+      function animatePreloader(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / PRELOADER_DURATION, 1);
+        const eased = 1 - Math.pow(1 - progress, 2);
+        counterEl.innerText = Math.round(eased * 100);
+
+        if (progress < 1) {
+          requestAnimationFrame(animatePreloader);
+          return;
         }
-        counterEl.innerText = count;
-      }, 20); // roughly 2000ms to 100
+
+        preContentEl.style.opacity = "0";
+        setTimeout(() => {
+          preloaderEl.classList.add("wiped");
+          isPreloaderDone = true;
+          if (lenis && !isMobileMenuOpen) lenis.start();
+
+          // Jalankan animasi Hero segera setelah tirai preloader terangkat
+          document.getElementById("hero-name").classList.add("in-view");
+          setTimeout(() => {
+            document.getElementById("hero-roles").classList.add("in-view");
+          }, 40);
+          setTimeout(() => {
+            document.getElementById("hero-desc").classList.add("in-view");
+          }, 80);
+          setTimeout(() => {
+            document.getElementById("hero-cta").classList.add("in-view");
+          }, 120);
+          setTimeout(() => {
+            document.getElementById("hero-scroll").classList.add("in-view");
+          }, 160);
+        }, 70);
+      }
+      requestAnimationFrame(animatePreloader);
+
+      // Mobile Navigation Menu (.burger)
+      const burgerBtn = document.getElementById("burger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      function setMobileMenu(open) {
+        isMobileMenuOpen = open;
+        burgerBtn.classList.toggle("is-open", open);
+        mobileMenu.classList.toggle("is-open", open);
+        burgerBtn.setAttribute("aria-expanded", String(open));
+        burgerBtn.setAttribute(
+          "aria-label",
+          open ? "Tutup menu navigasi" : "Buka menu navigasi",
+        );
+        mobileMenu.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+        if (lenis) {
+          if (open) lenis.stop();
+          else if (isPreloaderDone) lenis.start();
+        }
+      }
+
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener("click", () => {
+          setMobileMenu(!isMobileMenuOpen);
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            setMobileMenu(false);
+          });
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && isMobileMenuOpen) {
+            setMobileMenu(false);
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 768 && isMobileMenuOpen) {
+            setMobileMenu(false);
+          }
+        });
+      }
+
+      // Smooth Scroll untuk seluruh tautan anchor internal (#...)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const targetId = anchor.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(targetEl, { offset: 0 });
+          } else {
+            targetEl.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
 
       // Intersection Observer for scroll animations
       const observer = new IntersectionObserver(
